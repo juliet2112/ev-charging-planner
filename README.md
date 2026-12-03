@@ -40,7 +40,7 @@ Requirements: Java 21, Node.js with npm, and PostgreSQL. Docker is needed to run
 
 The React and TypeScript frontend and the Spring Boot API are deployed separately on Render. PostgreSQL is hosted on Neon. Forecast data comes from the [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/#get-generation-from-to).
 
-## Tests and rationale
+## Tests
 
 | Area | What I tested and why |
 | --- | --- |
