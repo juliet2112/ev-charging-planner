@@ -1,0 +1,684 @@
+/* ── Motywy ───────────────────────────────────────────────── */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #121714;
+  --panel-bg: #1b221e;
+  --tint-bg: #293a30;
+  --text: #edf2ed;
+  --muted: #afbeb3;
+  --border: #38453d;
+  --accent: #a4c8ae;
+  --accent-hover: #bdd9c4;
+  --accent-text: #14251a;
+
+  --reserved-bg: #432b33;
+  --reserved-text: #f0ccd5;
+  --reserved-border: #8d5e6d;
+
+  --marker-fill: #90bf99;
+  --marker-stroke: #244b32;
+
+  --shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  --radius: 0.9rem;
+  --radius-sm: 0.55rem;
+  --section-gap: clamp(2.5rem, 5vw, 4rem);
+
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f3f5f1;
+  --panel-bg: #ffffff;
+  --tint-bg: #e6efe7;
+  --text: #203027;
+  --muted: #526459;
+  --border: #cdd8cf;
+  --accent: #355f46;
+  --accent-hover: #284c37;
+  --accent-text: #ffffff;
+
+  --reserved-bg: #f5e5e9;
+  --reserved-text: #74384b;
+  --reserved-border: #ba8998;
+
+  --marker-fill: #77aa81;
+  --marker-stroke: #234b30;
+
+  --shadow: 0 4px 16px rgb(32 48 39 / 6%);
+}
+
+/* ── Strona i typografia ──────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--text);
+  background: var(--bg);
+}
+
+#root {
+  width: min(100%, 88rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  text-align: left;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.planner-main h1,
+.planner-main h2,
+.planner-sidebar h2 {
+  text-align: center;
+}
+
+/* ── Układ planera ────────────────────────────────────────── */
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.planner-sidebar,
+.planner-main {
+  min-width: 0;
+}
+
+.planner-sidebar,
+.planner-main {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.planner-sidebar {
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.planner-main {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.planner-sidebar h2 {
+  margin-bottom: 1.4rem;
+}
+
+.planner-main > * + * {
+  margin-block-start: 1.25rem;
+}
+
+/* ── Formularze i przyciski ───────────────────────────────── */
+
+button,
+select,
+input {
+  max-width: 100%;
+  font: inherit;
+  color: var(--text);
+}
+
+button,
+select,
+input:not([type='checkbox']):not([type='radio']) {
+  min-height: 2.6rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+button {
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+button:where(:hover:not(:disabled)) {
+  background: var(--tint-bg);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:where(button, select, input, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.15rem 1.15rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding-inline: 0.35rem;
+  font-weight: 650;
+}
+
+fieldset label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.25rem 0.65rem 0.25rem 0;
+}
+
+/* ── Dzienny miks energii ─────────────────────────────────── */
+
+.planner-sidebar article + article {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.clean-energy-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin: 0.5rem 0 0.8rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cleanest-day-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  background: var(--tint-bg);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.mix-bar {
+  display: flex;
+  height: 1.65rem;
+  overflow: hidden;
+  background: var(--tint-bg);
+  border-radius: 0.4rem;
+}
+
+.mix-segment {
+  display: grid;
+  flex-basis: 0;
+  min-width: 0;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 85%);
+  white-space: nowrap;
+}
+
+.mix-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mix-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mix-swatch {
+  flex: 0 0 0.625rem;
+  height: 0.625rem;
+  border-radius: 0.18rem;
+}
+
+/* ── Najlepsze okno ładowania ─────────────────────────────── */
+
+.window-finder {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.3rem);
+  background: var(--tint-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.window-finder h3 {
+  margin-bottom: 0.85rem;
+  font-size: 1.06rem;
+}
+
+.window-finder-button,
+.reserve-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.window-finder-button {
+  display: block;
+  width: 100%;
+  margin-top: 0.85rem;
+}
+
+.window-finder-button:hover:not(:disabled),
+.reserve-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.window-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--panel-bg);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.window-result-time {
+  margin: 0.2rem 0 0.35rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.window-result-summary,
+.window-result-share {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ── Mapa ─────────────────────────────────────────────────── */
+
+.leaflet-container {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+}
+
+.charger-marker {
+  stroke: var(--marker-stroke);
+  stroke-width: 2;
+  fill: var(--marker-fill);
+  fill-opacity: 0.95;
+  cursor: pointer;
+}
+
+.charger-marker:hover {
+  stroke-width: 3;
+  fill-opacity: 1;
+}
+
+/* ── Kalendarz ────────────────────────────────────────────── */
+
+.charger-availability {
+  margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
+  animation: availability-in 200ms ease-out;
+}
+
+@keyframes availability-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.65rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.calendar-legend-outline {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.2rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(9.5rem, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.calendar-day {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.calendar-date,
+.calendar-day h3 {
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  background: var(--tint-bg);
+  color: var(--text);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-slots {
+  max-height: 26rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.calendar-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.calendar-slot > :first-child {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-slot--reserved,
+.calendar-slot--reserved > :first-child {
+  background: var(--reserved-bg);
+  color: var(--reserved-text);
+}
+
+.calendar-slot--recommended {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* ── Moje rezerwacje ──────────────────────────────────────── */
+
+.my-reservations {
+  margin-block-start: var(--section-gap);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem) 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.my-reservations > h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.reservation-tabs {
+  display: flex;
+  gap: 0.2rem;
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+  padding: 0.2rem;
+  background: var(--tint-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.reservation-tabs button {
+  min-width: 5rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.9rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.reservation-tabs button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.reservation-tabs button[aria-pressed='true'] {
+  background: var(--panel-bg);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.reservation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservation-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.reservation-card h3 {
+  margin-bottom: 0.2rem;
+}
+
+.reservation-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reservation-cancel {
+  min-height: 2.2rem;
+  margin-top: 0.55rem;
+  padding: 0.3rem 0.7rem;
+  background: transparent;
+  border-color: var(--reserved-border);
+  color: var(--reserved-text);
+  font-size: 0.85rem;
+}
+
+.reservation-cancel:hover:not(:disabled) {
+  background: var(--reserved-bg);
+  border-color: var(--reserved-border);
+}
+
+.my-reservations > p {
+  padding-block: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ── Mniejsze ekrany i ograniczenie ruchu ─────────────────── */
+
+@media (max-width: 52rem) {
+  .planner-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .planner-layout {
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .calendar-grid {
+    gap: 0.5rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .calendar-day {
+    scroll-snap-align: start;
+  }
+
+  .reservation-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charger-availability {
+    animation: none;
+  }
+
+  button {
+    transition: none;
+  }
+}
+
+.theme-controls {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 0;
+}
+
+.reservation-form {
+  width: 100%;
+  max-width: 30rem;
+  margin: 1.75rem auto;
+}
+
+.reservation-form fieldset {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem clamp(1rem, 3vw, 1.5rem) 1.5rem;
+}
+
+.reservation-form label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.reservation-form :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.reservation-form .reserve-button {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.charger-picker {
+  display: grid;
+  gap: 0.35rem;
+  width: min(100%, 19rem);
+  margin-block: 0.85rem 1.25rem;
+}
+
+.charger-picker > span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.charger-picker select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--tint-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.charger-picker select:hover {
+  border-color: var(--accent);
+}
