@@ -18,7 +18,12 @@ return(
                     center={[charger.latitude, charger.longitude]}
                     key={charger.id}
                     radius={8}
-                    pathOptions={{ className: 'charger-marker' }}
+                    pathOptions={{
+                            color: 'var(--marker-stroke)',
+                            fillColor: 'var(--marker-fill)',
+                            fillOpacity: 0.95,
+                            weight: 2,
+                    }}
                     eventHandlers={{ click: () => onSelectCharger(charger.id) }}
                 />
             ))}
