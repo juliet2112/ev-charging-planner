@@ -43,7 +43,7 @@ public class EnergyService {
 
         List<GenerationResponse.Interval> todayIntervals = intervalsByDay.getOrDefault(today, List.of());
         List<GenerationResponse.Interval> tomorrowIntervals = intervalsByDay.getOrDefault(tomorrow, List.of());
-        List<GenerationResponse.Interval> dayAfterTomorrowIntervals = intervalsByDay.getOrDefault(tomorrow, List.of());
+        List<GenerationResponse.Interval> dayAfterTomorrowIntervals = intervalsByDay.getOrDefault(dayAfterTomorrow, List.of());
 
         Map<String,Double> todayMix = getAverage(todayIntervals);
         Map<String,Double> tomorrowMix = getAverage(tomorrowIntervals);
